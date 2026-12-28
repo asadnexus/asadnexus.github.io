@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asadullah Mahmud, AI automation engineer</title>
+<meta name="description" content="AI agents and automation: customer replies on WhatsApp and Messenger, publishing, CRM pipelines and business operations.">
+<meta property="og:title" content="Asadullah Mahmud, AI automation engineer">
+<meta property="og:description" content="AI agents and automation for customer replies, publishing, CRM pipelines and business operations.">
+<meta property="og:image" content="https://github.com/asadnexus.png">
+<link rel="icon" href="https://github.com/asadnexus.png?size=64">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Barlow:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #131314; --raised: #1b1b1d; --flap: #232326; --line: rgb(236 234 228 / .09);
+  --text: #eceae4; --second: #a9a7a1; --muted: #85837d; --signal: #f4c430;
+  --l0: #222225; --l1: #0e4429; --l2: #006d32; --l3: #26a641; --l4: #39d353;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { background: var(--bg); color: var(--text); font: 400 17px/1.55 Barlow, system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 8px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+h1, h2 { font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.06; letter-spacing: -.02em; }
+h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+.second { color: var(--second); } .muted { color: var(--muted); font-size: 14px; }
+
+nav { display: flex; align-items: center; gap: 28px; height: 80px; font-size: 16px; }
+nav a:first-child { margin-right: auto; font-weight: 500; }
+nav a + a { color: var(--second); transition: color .15s; } nav a:hover { color: var(--text); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 56px 0 96px; }
+.hero p { max-width: 34em; margin: 24px 0 32px; font-size: 19px; }
+.go { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 8px; font: 500 16px/1 Barlow, sans-serif; color: var(--text); background: none; cursor: pointer; transition: background-color .15s, transform .1s; }
+.button:hover { background: var(--raised); } .button:active { transform: scale(.98); }
+.button.main { background: var(--text); border-color: var(--text); color: #17171a; } .button.main:hover { background: #fff; }
+
+/* the board: split flaps, as on a station's departures */
+.board { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--raised); }
+.board img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 22%; }
+.dial { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-top: 1px solid var(--line); }
+.dial small { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; }
+.flaps { display: flex; gap: 4px; }
+.flap { position: relative; width: 32px; height: 48px; border-radius: 5px; background: var(--flap); color: var(--text); font: 500 38px/48px 'Barlow Condensed', sans-serif; text-align: center; perspective: 160px; }
+.flap::after { content: ''; position: absolute; inset: 50% 0 auto; height: 2px; margin-top: -1px; background: var(--raised); z-index: 3; }
+.flap i { position: absolute; inset: 0; overflow: hidden; border-radius: 5px; background: var(--flap); font-style: normal; backface-visibility: hidden; }
+.flap .top { clip-path: inset(0 0 50% 0); } .flap .low { clip-path: inset(50% 0 0 0); }
+.flap .fall { transform-origin: 50% 50%; animation: fall var(--t) ease-in both; z-index: 2; }
+.flap .land { transform-origin: 50% 50%; animation: land var(--t) ease-out var(--t) both; z-index: 2; }
+@keyframes fall { to { transform: rotateX(-90deg); } } @keyframes land { from { transform: rotateX(90deg); } to { transform: none; } }
+.colon { width: 12px; font: 500 34px/46px 'Barlow Condensed', sans-serif; color: var(--muted); text-align: center; }
+
+section { padding: 80px 0; border-top: 1px solid var(--line); }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 32px; }
+
+.three { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--raised); text-align: center; }
+.three > div { display: grid; grid-template-rows: 112px auto auto; justify-items: center; padding: 28px 16px; }
+.three > div + div { border-left: 1px solid var(--line); }
+.three b { align-self: center; font: 500 48px/1 Barlow, sans-serif; }
+.three .ring { position: relative; display: grid; place-items: center; width: 104px; height: 104px; border: 4px solid var(--signal); border-radius: 50%; color: var(--signal); font-size: 40px; }
+.ring svg { position: absolute; top: -18px; left: 50%; width: 28px; margin-left: -14px; padding: 0 2px; box-sizing: content-box; background: var(--raised); fill: var(--signal); }
+.three span { margin-top: 8px; font-weight: 500; }
+
+.year { margin-top: 24px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; }
+.year .head { margin-bottom: 20px; align-items: center; }
+.tabs { display: flex; gap: 4px; }
+.tabs button { height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--second); font: 500 15px/1 Barlow, sans-serif; cursor: pointer; transition: background-color .15s, color .15s; }
+.tabs button:hover { color: var(--text); } .tabs [aria-pressed=true] { background: var(--flap); color: var(--text); }
+.scroll { overflow-x: auto; } .scroll svg { display: block; min-width: 720px; width: 100%; } .scroll text { fill: var(--muted); font-size: 10px; }
+.scroll rect { transition: opacity .15s; } .scroll svg:hover rect:not(:hover) { opacity: .72; }
+.key { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
+.key span:last-child { display: flex; align-items: center; gap: 4px; } .key i { width: 12px; height: 12px; border-radius: 3px; }
+
+.languages { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 40px; }
+.languages div { display: grid; grid-template-columns: 112px 1fr 56px; align-items: center; gap: 16px; height: 40px; }
+.languages u { height: 6px; border-radius: 3px; background: var(--flap); overflow: hidden; } .languages u i { display: block; height: 100%; border-radius: 3px; }
+.languages em { font-style: normal; text-align: right; color: var(--second); }
+
+[hidden] { display: none !important; }
+
+.tools { display: grid; grid-template-columns: 200px 1fr; gap: 20px 24px; } .tools dt { color: var(--muted); } .tools dd { margin: 0; font-size: 19px; }
+footer { padding: 80px 0 64px; border-top: 1px solid var(--line); } footer h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 28px; } footer .muted { margin-top: 48px; }
+
+@media (max-width: 820px) {
+  .wrap { padding: 0 20px; } nav { gap: 18px; height: 64px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 24px 0 64px; }
+  section { padding: 56px 0; } .three b { font-size: 34px; } .three .ring { width: 84px; height: 84px; font-size: 30px; }
+  .three > div { padding: 24px 6px; } .three span { font-size: 14px; line-height: 1.3; } .three .muted { font-size: 12px; }
+  .year { padding: 20px 16px; } .languages { grid-template-columns: 1fr; margin-top: 28px; }
+  .tools { grid-template-columns: 1fr; gap: 4px; } .tools dd { margin-bottom: 16px; }
+}
+@media (max-width: 480px) { nav a:not(:first-child):not(:last-child) { display: none; } .flap { width: 26px; height: 42px; font-size: 32px; line-height: 42px; } .colon { width: 8px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Main">
+    <a href="#top">Asadullah Mahmud</a><a href="#activity">Activity</a><a href="#tools">Tools</a><a href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>I build AI agents that answer customers and run the daily work of a business</h1>
+        <p class="second">Replies on WhatsApp and Messenger, scheduled posts, CRM pipelines and the operations behind them. Built light, so they run around the clock on small hardware.</p>
+        <div class="go"><a class="button main" href="mailto:asadullahmahmud2004@outlook.com">Email me</a><a class="button" href="https://github.com/asadnexus">GitHub</a></div>
+      </div>
+      <div class="board">
+        <img src="https://github.com/asadnexus.png?size=460" width="460" height="368" alt="Asadullah Mahmud">
+        <div class="dial"><div>Dhaka<small>Local time</small></div><div class="flaps" id="clock" role="img"></div></div>
+        <div class="dial"><div>Visitors<small id="visitors-note">People, each counted once</small></div><div class="flaps" id="visitors" role="img"></div></div>
+      </div>
+    </div>
+
+    <section id="activity" aria-labelledby="activity-title">
+      <div class="head"><h2 id="activity-title">Activity on GitHub</h2><span class="muted" id="updated"></span></div>
+      <div class="three" id="numbers"></div>
+      <div class="year">
+        <div class="head"><div id="year-total" aria-live="polite"></div><div class="tabs" id="years"></div></div>
+        <div class="scroll" id="calendar" tabindex="0" role="group" aria-label="Contributions by day"></div>
+        <div class="key muted"><span id="day">Point at a day to read it</span><span>Less <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> More</span></div>
+      </div>
+      <div class="languages" id="languages"></div>
+    </section>
+
+    <section id="tools" aria-labelledby="tools-title">
+      <div class="head"><h2 id="tools-title">Tools</h2></div>
+      <dl class="tools">
+        <dt>Languages</dt><dd>Python, Rust, TypeScript</dd>
+        <dt>AI</dt><dd>LLMs, retrieval (RAG), NLP, agent infrastructure</dd>
+        <dt>Data and automation</dt><dd>PostgreSQL, Supabase, n8n, APIs, Docker</dd>
+        <dt>Works with</dt><dd>Claude Code, Claude, ChatGPT, Muse</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>Tell me what your team repeats every day</h2>
+    <div class="go"><a class="button main" href="mailto:asadullahmahmud2004@outlook.com">Email me</a><a class="button" href="https://linkedin.com/in/asadnexus">LinkedIn</a><a class="button" href="https://twitter.com/asadnexus37">X</a><a class="button" href="https://github.com/asadnexus">GitHub</a></div>
+    <p class="muted">Asadullah Mahmud, Dhaka</p>
+  </footer>
+</div>
+
+<script src="data/profile.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const make = (tag, props = {}, ...inside) => { const e = Object.assign(document.createElement(tag), props); e.append(...inside); return e; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+
+// --- Split flaps: the upper half of the old sign falls, the lower half of the new one lands.
+const sign = (kind, text) => make('i', { className: kind, textContent: text });
+async function flip(flap, to, ms) {
+  const from = flap.dataset.at ?? '';
+  if (from === to) return;
+  flap.dataset.at = to;
+  if (still || !from) return flap.replaceChildren(sign('top', to), sign('low', to));
+  flap.style.setProperty('--t', ms / 2 + 'ms');
+  flap.replaceChildren(sign('top', to), sign('low', from), sign('top fall', from), sign('low land', to));
+  await wait(ms);
+  if (flap.dataset.at === to) flap.replaceChildren(sign('top', to), sign('low', to));
+}
+const flaps = (box, text) => box.replaceChildren(...[...text].map((c) => (c === ':' ? make('span', { className: 'colon', textContent: ':' }) : make('span', { className: 'flap' }))));
+
+const dhaka = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit' });
+flaps($('clock'), '00:00');
+(function tick() {
+  const now = dhaka.format(new Date());
+  $('clock').setAttribute('aria-label', now);
+  [...now].forEach((c, i) => c !== ':' && flip($('clock').children[i], c, 420));
+  setTimeout(tick, 1000 - (Date.now() % 1000));
+})();
+
+// Each digit runs through the numbers up to its own; the ones run longest.
+async function count(to) {
+  const text = String(to).padStart(5, '0');
+  flaps($('visitors'), text);
+  $('visitors').setAttribute('aria-label', `${to} visitors`);
+  await Promise.all([...text].map(async (c, i) => {
+    const flap = $('visitors').children[i], steps = (i > 2 ? 10 : 0) + Number(c);
+    await flip(flap, '0', 0);
+    for (let n = 1; n <= steps; n++) await flip(flap, String(n % 10), still ? 0 : 90 + (n / steps) * 110);
+  }));
+}
+// A browser is counted once, a robot never, and the owner never after opening the page once with ?me
+async function visitors() {
+  const counter = 'asadnexus.github.io/people';
+  const get = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
+  const set = (key) => { try { localStorage.setItem(key, '1'); } catch { /* a private window */ } };
+  if (new URLSearchParams(location.search).has('me')) set('me');
+  if (location.hostname !== 'asadnexus.github.io') {
+    $('visitors-note').textContent = 'Preview, not a real number';
+    return count(1284);
+  }
+  const fresh = !get('me') && !get('counted') && !navigator.webdriver;
+  try {
+    const answer = await fetch(`https://abacus.jasoncameron.dev/${fresh ? 'hit' : 'get'}/${counter}`);
+    const { value } = await answer.json();
+    if (answer.ok && fresh) set('counted');
+    if (!answer.ok && answer.status !== 404) throw 0;
+    await count(value ?? 0);
+  } catch { $('visitors').closest('.dial').hidden = true; }
+}
+visitors();
+
+// --- GitHub's numbers, written by scripts/cards.py
+const { updated, numbers, languages, years, first, counts, levels } = window.PROFILE;
+const DAY = 864e5, start = Date.parse(first), english = (n) => n.toLocaleString('en-US');
+const nice = (t, o) => new Date(t).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric', ...o });
+$('updated').textContent = `Private work included, updated ${updated}`;
+const flame = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>';
+const title = { 'Total Contributions': 'Contributions', 'Current Streak': 'Days in a row now', 'Longest Streak': 'Longest run of days' };
+$('numbers').append(...numbers.map(([value, name, note], i) => {
+  const figure = make('b', { className: i === 1 ? 'ring' : '', textContent: english(value) });
+  if (i === 1) figure.insertAdjacentHTML('beforeend', flame);
+  return make('div', {}, figure, make('span', { textContent: title[name] }), make('small', { className: 'muted', textContent: note }));
+}));
+$('languages').append(...languages.map(([name, share, color]) => {
+  const bar = make('i'); bar.style.cssText = `width:${(100 * share) / languages[0][1]}%;background:${color}`;
+  return make('div', {}, name, make('u', {}, bar), make('em', { textContent: `${share.toFixed(1)}%` }));
+}));
+
+function draw(from, to, heading) {
+  const lead = new Date(from).getUTCDay(), weeks = Math.ceil(((to - from) / DAY + 1 + lead) / 7);
+  let cells = '', months = '', total = 0;
+  for (let t = from; t <= to; t += DAY) {
+    const at = Math.round((t - start) / DAY), n = counts[at] ?? 0, cell = Math.round((t - from) / DAY) + lead, d = new Date(t);
+    total += n;
+    cells += `<rect x="${30 + 13 * Math.floor(cell / 7)}" y="${18 + 13 * (cell % 7)}" width="10" height="10" rx="2" fill="var(--l${levels[at] ?? 0})" data-t="${t}" data-n="${n}"/>`;
+    if (d.getUTCDate() === 1 && to - t > 14 * DAY) months += `<text x="${30 + 13 * Math.floor(cell / 7)}" y="10">${nice(t, { day: undefined, year: undefined, month: 'short' })}</text>`;
+  }
+  const names = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([r, n]) => `<text x="0" y="${27 + 13 * r}">${n}</text>`).join('');
+  $('calendar').innerHTML = `<svg viewBox="0 0 ${Math.max(53, weeks) * 13 + 30} 110" role="img" aria-label="${english(total)} contributions ${heading}">${months}${names}${cells}</svg>`;
+  $('year-total').textContent = `${english(total)} contributions ${heading}`;
+  // On a phone the newest months are seen first.
+  $('calendar').scrollLeft = $('calendar').scrollWidth;
+}
+const last = start + (counts.length - 1) * DAY;
+const views = [['Last year', () => draw(last - 365 * DAY, last, 'in the last year')],
+  ...Object.keys(years).reverse().map((y) => [y, () => draw(Date.UTC(y, 0, 1), Date.UTC(y, 11, 31), `in ${y}`)])];
+$('years').append(...views.map(([name, show], i) => make('button', { type: 'button', textContent: name, ariaPressed: String(!i), onclick: (e) => {
+  for (const b of $('years').children) b.ariaPressed = String(b === e.currentTarget);
+  show();
+} })));
+views[0][1]();
+$('calendar').addEventListener('pointerover', ({ target: { dataset: d } }) => {
+  if (d?.t) $('day').textContent = `${d.n === '0' ? 'Nothing' : english(+d.n) + (d.n === '1' ? ' contribution' : ' contributions')} on ${nice(+d.t)}`;
+});
+</script>
+</body>
+</html>
