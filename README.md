@@ -4,10 +4,11 @@
 
 # Asadullah Mahmud
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/asadnexus)
-[![Twitter](https://img.shields.io/badge/Twitter-000000?style=flat-square&logo=x&logoColor=white)](https://twitter.com/asadnexus37)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:asadullahmahmud2004@outlook.com)
-[![Website](https://img.shields.io/badge/atlasprotocol.dev-111111?style=flat-square&logo=googlechrome&logoColor=white)](https://atlasprotocol.dev)
+<a href="https://linkedin.com/in/asadnexus"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" width="32" height="32" alt="LinkedIn" title="LinkedIn" /></a>&nbsp;
+<a href="https://twitter.com/asadnexus37"><img src="https://cdn.simpleicons.org/x/FFFFFF" width="32" height="32" alt="Twitter" title="Twitter" /></a>&nbsp;
+<a href="mailto:asadullahmahmud2004@outlook.com"><img src="https://cdn.simpleicons.org/gmail/EA4335" width="32" height="32" alt="Email" title="Email" /></a>&nbsp;
+<a href="https://atlasprotocol.dev"><img src="https://cdn.simpleicons.org/googlechrome/4285F4" width="32" height="32" alt="atlasprotocol.dev" title="atlasprotocol.dev" /></a>
+
 ![Visitors](https://komarev.com/ghpvc/?username=asadnexus&label=Visitors&color=blue&style=flat-square)
 
 **AI Automation Engineer | LLMs · RAG · NLP · Agent Infrastructure | Python · APIs · n8n · Supabase · PostgreSQL**
@@ -18,10 +19,14 @@ Lightweight by default. Speed is respect. Own your channels.
 
 **With my favorite AI agents:**
 
-![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![Muse](https://img.shields.io/badge/Muse-0082FB?style=flat-square&logo=meta&logoColor=white)
-![Claude AI](https://img.shields.io/badge/Claude_AI-D97757?style=flat-square&logo=anthropic&logoColor=white)
-![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white)
+<a href="https://claude.ai"><img src="https://cdn.simpleicons.org/anthropic/D97757" width="36" height="36" alt="Claude Code" title="Claude Code" /></a>&nbsp;
+<a href="https://muse.ai"><img src="https://cdn.simpleicons.org/meta/0082FB" width="36" height="36" alt="Muse" title="Muse" /></a>&nbsp;
+<a href="https://claude.ai"><img src="https://cdn.simpleicons.org/claude/D97757" width="36" height="36" alt="Claude AI" title="Claude AI" /></a>&nbsp;
+<a href="https://chatgpt.com"><img src="https://cdn.simpleicons.org/openai/10A37F" width="36" height="36" alt="ChatGPT" title="ChatGPT" /></a>
+
+**Most used languages:**
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=asadnexus&layout=compact&theme=radical&count_private=true&langs_count=8)
 
 </div>
 
