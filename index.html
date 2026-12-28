@@ -83,6 +83,8 @@ section { padding: 80px 0; border-top: 1px solid var(--line); }
 .languages div { display: grid; grid-template-columns: 112px 1fr 56px; align-items: center; gap: 16px; height: 40px; }
 .languages u { height: 6px; border-radius: 3px; background: var(--flap); overflow: hidden; } .languages u i { display: block; height: 100%; border-radius: 3px; }
 .languages em { font-style: normal; text-align: right; color: var(--second); }
+.badges { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 48px; margin-top: 40px; }
+.badges a { display: flex; align-items: center; gap: 16px; } .badges b, .badges small { display: block; } .badges b { font-weight: 500; transition: color .15s; } .badges a:hover b { color: var(--signal); }
 
 [hidden] { display: none !important; }
 
@@ -94,7 +96,7 @@ footer { padding: 80px 0 64px; border-top: 1px solid var(--line); } footer h2 { 
   .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 24px 0 64px; }
   section { padding: 56px 0; } .three b { font-size: 34px; } .three .ring { width: 84px; height: 84px; font-size: 30px; }
   .three > div { padding: 24px 6px; } .three span { font-size: 14px; line-height: 1.3; } .three .muted { font-size: 12px; }
-  .year { padding: 20px 16px; } .languages { grid-template-columns: 1fr; margin-top: 28px; }
+  .year { padding: 20px 16px; } .languages, .badges { grid-template-columns: 1fr; margin-top: 28px; }
   .tools { grid-template-columns: 1fr; gap: 4px; } .tools dd { margin-bottom: 16px; }
 }
 @media (max-width: 480px) { nav a:not(:first-child):not(:last-child) { display: none; } .flap { width: 26px; height: 42px; font-size: 32px; line-height: 42px; } .colon { width: 8px; } }
@@ -130,6 +132,10 @@ footer { padding: 80px 0 64px; border-top: 1px solid var(--line); } footer h2 { 
         <div class="key muted"><span id="day">Point at a day to read it</span><span>Less <i style="background:var(--l0)"></i><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i> More</span></div>
       </div>
       <div class="languages" id="languages"></div>
+      <div class="badges">
+        <a href="https://github.com/asadnexus?tab=achievements"><img src="site/pull-shark.webp" width="64" height="64" loading="lazy" alt=""><span><b>Pull Shark x2</b><small class="muted">Opened pull requests that were merged</small></span></a>
+        <a href="https://github.com/asadnexus?tab=achievements"><img src="site/yolo.webp" width="64" height="64" loading="lazy" alt=""><span><b>YOLO</b><small class="muted">Merged a pull request without a review</small></span></a>
+      </div>
     </section>
 
     <section id="tools" aria-labelledby="tools-title">
@@ -213,7 +219,7 @@ async function visitors() {
 visitors();
 
 // --- GitHub's numbers, written by stats.py in github.com/asadnexus/asadnexus
-const { updated, numbers, languages, years, first, counts, levels } = window.PROFILE;
+const { updated, numbers, languages, years, first, counts, levels, lastYear } = window.PROFILE;
 const DAY = 864e5, start = Date.parse(first), english = (n) => n.toLocaleString('en-US');
 const nice = (t, o) => new Date(t).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric', ...o });
 $('updated').textContent = `Private work included, updated ${updated}`;
@@ -229,7 +235,8 @@ $('languages').append(...languages.map(([name, share, color]) => {
   return make('div', {}, name, make('u', {}, bar), make('em', { textContent: `${share.toFixed(1)}%` }));
 }));
 
-function draw(from, to, heading) {
+// `known`: the total GitHub itself writes there.
+function draw(from, to, heading, known) {
   const lead = new Date(from).getUTCDay(), weeks = Math.ceil(((to - from) / DAY + 1 + lead) / 7);
   let cells = '', months = '', total = 0;
   for (let t = from; t <= to; t += DAY) {
@@ -238,6 +245,7 @@ function draw(from, to, heading) {
     cells += `<rect x="${30 + 13 * Math.floor(cell / 7)}" y="${18 + 13 * (cell % 7)}" width="10" height="10" rx="2" fill="var(--l${levels[at] ?? 0})" data-t="${t}" data-n="${n}"/>`;
     if (d.getUTCDate() === 1 && to - t > 14 * DAY) months += `<text x="${30 + 13 * Math.floor(cell / 7)}" y="10">${nice(t, { day: undefined, year: undefined, month: 'short' })}</text>`;
   }
+  total = known ?? total;
   const names = [[1, 'Mon'], [3, 'Wed'], [5, 'Fri']].map(([r, n]) => `<text x="0" y="${27 + 13 * r}">${n}</text>`).join('');
   $('calendar').innerHTML = `<svg viewBox="0 0 ${Math.max(53, weeks) * 13 + 30} 110" role="img" aria-label="${english(total)} contributions ${heading}">${months}${names}${cells}</svg>`;
   $('year-total').textContent = `${english(total)} contributions ${heading}`;
@@ -245,7 +253,7 @@ function draw(from, to, heading) {
   $('calendar').scrollLeft = $('calendar').scrollWidth;
 }
 const last = start + (counts.length - 1) * DAY;
-const views = [['Last year', () => draw(last - 365 * DAY, last, 'in the last year')],
+const views = [['Last year', () => draw(Date.parse(lastYear.from), last, 'in the last year', lastYear.total)],
   ...Object.keys(years).reverse().map((y) => [y, () => draw(Date.UTC(y, 0, 1), Date.UTC(y, 11, 31), `in ${y}`)])];
 $('years').append(...views.map(([name, show], i) => make('button', { type: 'button', textContent: name, ariaPressed: String(!i), onclick: (e) => {
   for (const b of $('years').children) b.ariaPressed = String(b === e.currentTarget);
