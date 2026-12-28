@@ -212,7 +212,7 @@ async function visitors() {
 }
 visitors();
 
-// --- GitHub's numbers, written by scripts/cards.py
+// --- GitHub's numbers, written by stats.py in github.com/asadnexus/asadnexus
 const { updated, numbers, languages, years, first, counts, levels } = window.PROFILE;
 const DAY = 864e5, start = Date.parse(first), english = (n) => n.toLocaleString('en-US');
 const nice = (t, o) => new Date(t).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric', ...o });

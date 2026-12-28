@@ -1,0 +1,34 @@
+name: Take over the numbers
+
+on:
+  schedule:
+    - cron: '12,27,42,57 * * * *' # some minutes after the profile's own refresh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: numbers
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh api repos/asadnexus/asadnexus/contents/data/profile.js -H 'Accept: application/vnd.github.raw' > new.js
+          grep -q '^window.PROFILE = {.*};$' new.js
+          mv new.js data/profile.js
+          git add data
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Refresh the numbers"
+          git push
+          # A push made by an Action does not build the page by itself.
+          gh api -X POST repos/${{ github.repository }}/pages/builds
