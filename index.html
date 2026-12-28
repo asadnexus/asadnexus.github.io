@@ -9,9 +9,12 @@
 <meta property="og:description" content="AI agents and automation for customer replies, publishing, CRM pipelines and business operations.">
 <meta property="og:image" content="https://github.com/asadnexus.png">
 <link rel="icon" href="https://github.com/asadnexus.png?size=64">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500&family=Barlow:wght@400;500&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="site/barlow-500.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="site/barlow-400.woff2" crossorigin>
 <style>
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(site/barlow-400.woff2) format('woff2'); }
+@font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(site/barlow-500.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; font-display: swap; src: url(site/barlow-condensed-500.woff2) format('woff2'); }
 :root {
   --bg: #131314; --raised: #1b1b1d; --flap: #232326; --line: rgb(236 234 228 / .09);
   --text: #eceae4; --second: #a9a7a1; --muted: #85837d; --signal: #f4c430;
@@ -112,7 +115,7 @@ footer { padding: 80px 0 64px; border-top: 1px solid var(--line); } footer h2 { 
         <div class="go"><a class="button main" href="mailto:asadullahmahmud2004@outlook.com">Email me</a><a class="button" href="https://github.com/asadnexus">GitHub</a></div>
       </div>
       <div class="board">
-        <img src="https://github.com/asadnexus.png?size=460" width="460" height="368" alt="Asadullah Mahmud">
+        <img src="site/photo.webp" fetchpriority="high" width="460" height="368" alt="Asadullah Mahmud">
         <div class="dial"><div>Dhaka<small>Local time</small></div><div class="flaps" id="clock" role="img"></div></div>
         <div class="dial"><div>Visitors<small id="visitors-note">People, each counted once</small></div><div class="flaps" id="visitors" role="img"></div></div>
       </div>
