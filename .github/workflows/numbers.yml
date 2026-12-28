@@ -2,7 +2,7 @@ name: Take over the numbers
 
 on:
   schedule:
-    - cron: '12,27,42,57 * * * *' # some minutes after the profile's own refresh
+    - cron: '22 */2 * * *' # a quarter of an hour after the profile's own refresh
   workflow_dispatch:
 
 permissions:
